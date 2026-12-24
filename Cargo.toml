@@ -1,0 +1,22 @@
+[package]
+name = "harmonic-bloom"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Audio capture (loopback)
+cpal = { git = "https://github.com/RustAudio/cpal", branch = "master" }
+
+# FFT
+rustfft = "6"
+
+# Windowing + GPU rendering
+winit = "0.30"
+wgpu = "24"
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+
+# Math
+[profile.release]
+opt-level = 3
+lto = true
